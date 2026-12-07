@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_report_view_search_delivery_location" model="ir.ui.view">
+        <field name="name">sale.report.search.delivery.location</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <field name="industry_id" position="after">
+                <field name="delivery_city_id"/>
+                <field name="delivery_state_id"/>
+                <field name="delivery_country_id"/>
+            </field>
+            <filter name="fully_invoiced" position="after">
+                <separator/>
+                <filter name="missing_delivery_city" string="Missing Delivery City"
+                        domain="[('delivery_city_id', '=', False)]"/>
+            </filter>
+            <filter name="industry_id" position="after">
+                <separator/>
+                <filter string="Delivery City" name="group_by_delivery_city_id"
+                        context="{'group_by': 'delivery_city_id'}"/>
+                <filter string="Delivery State" name="group_by_delivery_state_id"
+                        context="{'group_by': 'delivery_state_id'}"/>
+                <filter string="Delivery Country" name="group_by_delivery_country_id"
+                        context="{'group_by': 'delivery_country_id'}"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="sale_report_view_list_delivery_location" model="ir.ui.view">
+        <field name="name">sale.report.view.list.delivery.location</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="delivery_city_id" optional="show"/>
+                <field name="delivery_state_id" optional="show"/>
+                <field name="delivery_country_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

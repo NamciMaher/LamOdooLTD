@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_credit_limit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.customer_limit_credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']/group[@name='container_row_2']" position="after">
+                <group name="clc_credit_limit" string="Credit Limit">
+                    <field name="clc_currency_id" invisible="1"/>
+                    <!-- Commercial partner: editable by Credit Limit Managers only -->
+                    <field name="clc_credit_limit_active"
+                           invisible="parent_id and not is_company"
+                           groups="customer_limit_credit.group_credit_limit_manager"/>
+                    <field name="clc_credit_limit"
+                           widget="monetary"
+                           options="{'currency_field': 'clc_currency_id'}"
+                           invisible="(parent_id and not is_company) or not clc_credit_limit_active"
+                           groups="customer_limit_credit.group_credit_limit_manager"/>
+                    <field name="clc_credit_limit_active"
+                           readonly="1"
+                           invisible="parent_id and not is_company"
+                           groups="!customer_limit_credit.group_credit_limit_manager"/>
+                    <field name="clc_credit_limit"
+                           widget="monetary"
+                           options="{'currency_field': 'clc_currency_id'}"
+                           readonly="1"
+                           invisible="(parent_id and not is_company) or not clc_credit_limit_active"
+                           groups="!customer_limit_credit.group_credit_limit_manager"/>
+                    <!-- Child contact: values of the commercial partner, read-only -->
+                    <field name="clc_commercial_limit_active"
+                           invisible="not parent_id or is_company"/>
+                    <field name="clc_commercial_credit_limit"
+                           widget="monetary"
+                           options="{'currency_field': 'clc_currency_id'}"
+                           invisible="not parent_id or is_company or not clc_commercial_limit_active"/>
+                    <field name="clc_open_balance"
+                           invisible="not clc_commercial_limit_active"/>
+                    <field name="clc_available_credit"
+                           decoration-danger="clc_available_credit &lt; 0"
+                           invisible="not clc_commercial_limit_active"/>
+                    <div colspan="2" class="text-muted" invisible="not parent_id or is_company">
+                        The credit limit is managed on the parent company.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_inherit_credit_limit" model="ir.ui.view">
+        <field name="name">res.partner.search.inherit.customer_limit_credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Contrôle plafon est definit" name="clc_credit_limit_active" domain="[('clc_credit_limit_active', '=', True)]"/>
+                <filter string="Over Credit Limit" name="clc_over_limit" domain="[('clc_over_limit', '=', True)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

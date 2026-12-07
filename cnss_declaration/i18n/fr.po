@@ -1,0 +1,692 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cnss_declaration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-06-06 14:34+0000\n"
+"PO-Revision-Date: 2024-06-06 14:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cnss_declaration
+#: model:ir.actions.report,print_report_name:cnss_declaration.report_cnss_declaration_template
+msgid "'CNSS Declaration %s - %s' % ((object.quarter),(object.year))"
+msgstr "'Déclaration CNSS %s - %s' % ((object.quarter),(object.year))"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__state
+msgid ""
+"* When the Cnss declaration is created the status is 'Draft'.\n"
+"                    \n"
+"* If the Cnss declaration is confirmed then status is set to 'Done'."
+msgstr ""
+"* Lorsque la déclaration Cnss est créée, le statut est 'Brouillon'.\n"
+"\n"
+"* Si la déclaration Cnss est confirmée alors le statut est mis à 'Fait'."
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "1st month"
+msgstr "1er mois"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "2nd month"
+msgstr "2ème mois"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "3rd month"
+msgstr "3ème mois"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "<b>NAME AND ADDRESS OF THE EMPLOYER</b>"
+msgstr "<b>NOM ET ADRESSE DE L'EMPLOYEUR</b>"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "<b>Total to carry forward</b>"
+msgstr "<b>Total à reporter</b>"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "<b>Total</b>"
+msgstr "<b>Total</b>"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid ""
+"<small>\n"
+"                                            <b>Done in …………..………….….. on ……………..………….. 20……….</b><br/>\n"
+"                                            <b>Company stamp and signature</b><br/>\n"
+"                                            <b>(on all pages)</b><br/>\n"
+"                                        </small>"
+msgstr ""
+"<small>\n"
+"                                            <b>Fait à …………..………….….. le ……………..………….. 20……….</b><br/>\n"
+"                                            <b>Cachet et signature de l’Entreprise</b><br/>\n"
+"                                            <b>(sur toutes les pages)</b><br/>\n"
+"                                        </small>"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid ""
+"<small>\n"
+"                                            <span style=\"border-bottom: 1px solid black;\">Certified sincere and in compliance with our accounting documents and\n"
+"                                                settled at the sum of: (in words) (2)</span><br/><br/>\n"
+"                                            <b>(1) the identity must be consistent with the insurance card or birth certificate.</b><br/>\n"
+"                                            <b>(2) The order must correspond to the total salaries declared during the quarter (to be indicated on the last page).</b><span/>\n"
+"\n"
+"                                        </small>"
+msgstr ""
+"<small>\n"
+"                                            <span style=\"border-bottom: 1px solid black;\">Certifié sincère et conforme à nos documents comptables et\n"
+"                                                arrêté à la somme de : (en toutes lettres) (2)</span><br/><br/>\n"
+"                                            <b>(1) l’identité doit être conforme à la carte d’assuré ou à l’extrait de naissance.</b><br/>\n"
+"                                            <b>(2) L’arrêté doit correspondre au total des salaires déclarés pendant le trimestre (à indiquer sur la dernière page).</b><span/>\n"
+"\n"
+"                                        </small>"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid ""
+"<span><b>TUNISIAN REPUBLIC<br/>MINISTRY OF SOCIAL AFFAIRS</b><br/>\n"
+"                                                    NATIONAL SOCIAL SECURITY FUND<br/>49. Av. TAIEB MHIRI - TUNIS- Tel : 71. 796. 744<br/></span>"
+msgstr ""
+"<span><b>REPUBLIQUE TUNISIENNE<br/>MINISTERE DES AFFAIRES SOCIALES </b><br/>\n"
+"                                                    CAISSE NATIONALE DE SECURITE SOCIALE<br/>49. Av. TAIEB MHIRI - TUNIS- Tel : 71. 796. 744<br/></span>"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_needaction
+msgid "Action Needed"
+msgstr "Action nécessaire"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Activité Exception Décoration"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_state
+msgid "Activity State"
+msgstr "État d'activité"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "BR :"
+msgstr "BR :"
+
+#. module: cnss_declaration
+#: model:ir.ui.menu,name:cnss_declaration.cnss_menu
+msgid "CNSS Declaration"
+msgstr "Cnss"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.view_cnss_form
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.view_cnss_tree
+msgid "CNSS declaration"
+msgstr "Déclaration CNSS"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_contract_type__cnss_salary_rate
+#: model:ir.model.fields,help:cnss_declaration.field_hr_contract_type__cnss_salary_rate
+msgid "CNSS salary rate"
+msgstr "Taux CNSS salarial"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__quarter
+msgid "Choose the quarter of the quarterly declaration of employees and wages"
+msgstr ""
+"Choisissez le trimestre de la déclaration trimestrielle des salariés et des "
+"salaires "
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__year
+msgid "Choose the year of the quarterly declaration of employees and wages  "
+msgstr ""
+"Choisissez l'année de la déclaration trimestrielle des salariés et des "
+"salaires "
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__cnss_id
+msgid "Cnss"
+msgstr "Cnss"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Cnss Number"
+msgstr "Numéro CNSS"
+
+#. module: cnss_declaration
+#: model:ir.model,name:cnss_declaration.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__company_id
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__company_id
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Company"
+msgstr "Société"
+
+#. module: cnss_declaration
+#: model:ir.model,name:cnss_declaration.model_hr_contract_type
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__contract_type_id
+msgid "Contract Type"
+msgstr "Type de contrat"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__create_uid
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__create_date
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__create_date
+msgid "Created on"
+msgstr "Créé en"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__currency_id
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__date
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__date
+msgid "Date Of Declaration"
+msgstr "Date de déclaration"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__display_name
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__display_name
+msgid "Display Name"
+msgstr "Afficher le nom"
+
+#. module: cnss_declaration
+#: model:ir.model.fields.selection,name:cnss_declaration.selection__hr_cnss__state__done
+msgid "Done"
+msgstr "Fait"
+
+#. module: cnss_declaration
+#: model:ir.model.fields.selection,name:cnss_declaration.selection__hr_cnss__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: cnss_declaration
+#: model:hr.contract.type,name:cnss_declaration.contract_type_ex2
+msgid "EX 2"
+msgstr "EX 2"
+
+#. module: cnss_declaration
+#: model:ir.model,name:cnss_declaration.model_hr_employee
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__employee_id
+msgid "Employee"
+msgstr "Employé"
+
+#. module: cnss_declaration
+#. odoo-python
+#: code:addons/cnss_declaration/models/hr_cnss.py:0
+#, python-format
+msgid "Employee %s not have a identification number!"
+msgstr "L'Employé %s n'a pas de numéro d'identification!"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_contract_type__employer_cnss_rate
+#: model:ir.model.fields,help:cnss_declaration.field_hr_contract_type__employer_cnss_rate
+msgid "Employer cnss rate"
+msgstr "Taux CNSS patronal"
+
+#. module: cnss_declaration
+#. odoo-python
+#: code:addons/cnss_declaration/models/hr_cnss.py:0
+#, python-format
+msgid "Exploit Code in the contrat type is empty"
+msgstr "Le code d'exploitation dans le type de contrat est vide"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_contract_type__exploit_code
+#: model:ir.model.fields,help:cnss_declaration.field_hr_contract_type__exploit_code
+msgid "Exploit code"
+msgstr "Code d'exploitation"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Exploit code<br/>"
+msgstr "Code d'exploitation<br/>"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_contract_type__foprolos
+msgid "FOPROLOS"
+msgstr "FOPROLOS"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône géniale de police, par exemple. tâches fat"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.view_cnss_form
+msgid "Generate file"
+msgstr "Générer le fichier"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__id
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Identity OF The Employee"
+msgstr "Identité de l'employé"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+"Si cette case est cochée, les nouveaux messages nécessitent votre attention."
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__message_has_error
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de transmission."
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_is_follower
+msgid "Is Follower"
+msgstr "Est un suiveur"
+
+#. module: cnss_declaration
+#: model:hr.contract.type,name:cnss_declaration.contract_type_karma
+msgid "Karama"
+msgstr "Karama"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__write_uid
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__write_date
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__line_ids
+msgid "Line"
+msgstr "ligne"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "MONTHLY PAY"
+msgstr "SALAIRE MENSUEL"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.view_cnss_form
+msgid "Mark as Draft"
+msgstr "Marquer comme brouillon"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Date limite de mon activité"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite de la prochaine activité"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'activité suivant"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "No. Employer:"
+msgstr "N° Employeur :"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "No. at the Employer"
+msgstr "N° chez l'Employeur"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur de livraison"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_res_company__br
+#: model:ir.model.fields,help:cnss_declaration.field_res_company__br
+msgid "Office Number"
+msgstr "Numéro de bureau"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Order No."
+msgstr "N° Ordre"
+
+#. module: cnss_declaration
+#: model:hr.contract.type,name:cnss_declaration.contract_type_ordianry
+msgid "Ordinary"
+msgstr "Ordinaire"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Page N°:"
+msgstr "Page N°:"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.view_cnss_form
+msgid "Print"
+msgstr "Imprimer"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__pro_category
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_employee__pro_category
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss_line__pro_category
+#: model:ir.model.fields,help:cnss_declaration.field_hr_employee__pro_category
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Professional category"
+msgstr "Catégorie professionnelle"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "QUARTERLY DECLARATION OF EMPLOYEES AND SALARIES"
+msgstr "DECLARATION TRIMESTRIELLE DES SALARIES ET DES SALAIRES"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__quarter
+msgid "Quarter"
+msgstr "Trimestre"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Quarter:"
+msgstr "Trimestre:"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__registration_number
+msgid "Registration Number of the Employee"
+msgstr "Numéro d'enregistrement de l'employé"
+
+#. module: cnss_declaration
+#: model:ir.actions.report,name:cnss_declaration.report_cnss_declaration_template
+msgid "Report cnss declaration with table "
+msgstr "Rapport déclaration css avec tableau"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: cnss_declaration
+#: model:hr.contract.type,name:cnss_declaration.contract_type_sivp
+msgid "SIVP"
+msgstr "SIVP"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi de SMS"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__ssnid
+#: model:ir.model.fields,field_description:cnss_declaration.field_res_company__ssnid
+msgid "SSN No"
+msgstr "Numéro de sécurité sociale"
+
+#. module: cnss_declaration
+#. odoo-python
+#: code:addons/cnss_declaration/models/hr_cnss.py:0
+#, python-format
+msgid "SSN N° Company is empty"
+msgstr "Le N° SSN de l'entreprise est vide"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_contract_type__foprolos
+msgid "Social Housing Promotion Fund"
+msgstr "Fonds de promotion du logement social"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss_line__ssnid
+#: model:ir.model.fields,help:cnss_declaration.field_res_company__ssnid
+msgid "Social Security Number"
+msgstr "Numéro de sécurité sociale"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__state
+msgid "Status"
+msgstr "Statut"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard: la date d'échéance est déjà dépassée\n"
+"Aujourd'hui: la date de l'activité est aujourd'hui\n"
+"Planifié: activités futures."
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_contract_type__tfp
+msgid "TFP"
+msgstr "TFP"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Tax identification number<br/>"
+msgstr "Numéro d'identification fiscale<br/>"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_contract_type__taxable
+#: model:ir.model.fields,help:cnss_declaration.field_hr_contract_type__taxable
+msgid "Taxable"
+msgstr "Imposable"
+
+#. module: cnss_declaration
+#: model:ir.model,name:cnss_declaration.model_hr_cnss
+msgid ""
+"The National Social Security Fund (CNSS) allows you to check the quarterly "
+"declaration of employees and wages"
+msgstr ""
+"La Caisse Nationale de Sécurité Sociale (CNSS) permet de contrôler les "
+"trimestrielsdéclaration des salariés et des salaires"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_contract_type__tfp
+msgid "The Professional Training Tax"
+msgstr "La taxe de formation professionnelle"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__name
+msgid "Title"
+msgstr "Titre"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__total
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Total"
+msgstr "Total"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__total_sum
+msgid "Total sum"
+msgstr "Total_sum"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type d’activité exceptionnelle enregistrée."
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site Web"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,help:cnss_declaration.field_hr_cnss__website_message_ids
+msgid "Website communication history"
+msgstr "Historique des communications du site Web"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__year
+msgid "Year"
+msgstr "Année"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid "Year:"
+msgstr "Année:"
+
+#. module: cnss_declaration
+#. odoo-python
+#: code:addons/cnss_declaration/models/hr_cnss.py:0
+#, python-format
+msgid ""
+"You already have a declaration on this date of the quarter with this year"
+msgstr ""
+"Vous avez déjà une déclaration à cette date du trimestre avec cette année"
+
+#. module: cnss_declaration
+#: model:ir.model,name:cnss_declaration.model_hr_cnss_line
+msgid "cnss line"
+msgstr "ligne cnss"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__end_date
+msgid "end date"
+msgstr "date de fin"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__gross_1
+msgid "gross month 1"
+msgstr "brut mois 1"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__gross_2
+msgid "gross month 2"
+msgstr "brut mois 2"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__gross_3
+msgid "gross month 3"
+msgstr "brut mois 3"
+
+#. module: cnss_declaration
+#: model:ir.actions.act_window,name:cnss_declaration.cnss_action
+msgid "hr.cnss"
+msgstr "hr.cnss"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__line
+msgid "line"
+msgstr "ligne"
+
+#. module: cnss_declaration
+#: model_terms:ir.ui.view,arch_db:cnss_declaration.report_cnss_declaration
+msgid ""
+"must be returned to the Fund under penalty of penalties within the first\n"
+"                                                    15 days following the quarter"
+msgstr ""
+"doit être remise à la Caisse sous peine de pénalités dans les 15 premiers "
+"jours qui suivent le trimestre"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss_line__page
+msgid "page"
+msgstr "page"
+
+#. module: cnss_declaration
+#: model:ir.model.fields,field_description:cnss_declaration.field_hr_cnss__start_date
+msgid "start date"
+msgstr "date de début"

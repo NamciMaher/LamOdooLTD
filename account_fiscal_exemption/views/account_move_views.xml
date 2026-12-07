@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_fiscal_exemption" model="ir.ui.view">
+        <field name="name">account.move.form.fiscal.exemption</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="ATTESTATION D'EXONÉRATION" name="fiscal_exemption_group"
+                       invisible="move_type != 'out_invoice' or not fiscal_position_is_exoneration">
+                    <field name="fiscal_position_is_exoneration" invisible="1"/>
+                    <field name="attestation_filename" invisible="1"/>
+                    <field name="attestation_number"/>
+                    <field name="attestation_validity_date"/>
+                    <field name="attestation_file" filename="attestation_filename"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_fiscal_exemption" model="ir.ui.view">
+        <field name="name">res.partner.form.fiscal.exemption</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_account_position_id']" position="after">
+                <field name="is_exoneration_position" invisible="1"/>
+                <field name="attestation_number"
+                       invisible="not is_exoneration_position"
+                       required="is_exoneration_position"/>
+                <field name="attestation_validity_date"
+                       invisible="not is_exoneration_position"
+                       required="is_exoneration_position"/>
+                <field name="attestation_filename" invisible="1"/>
+                <field name="attestation_file" filename="attestation_filename"
+                       invisible="not is_exoneration_position"
+                       required="is_exoneration_position"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

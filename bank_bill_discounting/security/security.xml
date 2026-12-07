@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_bank_bill_discounting" model="res.groups.privilege">
+        <field name="name">Bank Bill Discounting</field>
+        <field name="sequence">25</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+    </record>
+
+    <record id="group_bank_bill_discount_readonly" model="res.groups">
+        <field name="name">Readonly</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_bank_bill_discounting"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can view discounting requests and print the Remise Effets.</field>
+    </record>
+
+    <record id="group_bank_bill_discount_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_bank_bill_discounting"/>
+        <field name="implied_ids" eval="[(4, ref('group_bank_bill_discount_readonly'))]"/>
+        <field name="comment">Can select customer payments and create discounting requests.</field>
+    </record>
+
+    <record id="group_bank_bill_discount_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_bank_bill_discounting"/>
+        <field name="implied_ids" eval="[(4, ref('group_bank_bill_discount_user'))]"/>
+        <field name="comment">Can change discount statuses, cancel requests, and configure the bank account.</field>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="bank_bill_discount_request_company_rule" model="ir.rule">
+        <field name="name">Bank bill discount request multi-company</field>
+        <field name="model_id" ref="model_bank_bill_discount_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="bank_bill_discount_line_company_rule" model="ir.rule">
+        <field name="name">Bank bill discount line multi-company</field>
+        <field name="model_id" ref="model_bank_bill_discount_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="bank_bill_discount_config_company_rule" model="ir.rule">
+        <field name="name">Bank bill discount configuration multi-company</field>
+        <field name="model_id" ref="model_bank_bill_discount_config"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

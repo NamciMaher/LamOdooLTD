@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        noupdate="1": run once, on install. Re-running would be harmless
+        (the method only creates a missing journal) but must not reset
+        accounts chosen later by Finance. New companies receive the journal
+        from the chart-template hook. post_init_hook covers companies that
+        already exist when the module is installed.
+    -->
+    <data noupdate="1">
+        <function model="account.journal" name="_ensure_avoir_financiere_journals"/>
+    </data>
+</odoo>

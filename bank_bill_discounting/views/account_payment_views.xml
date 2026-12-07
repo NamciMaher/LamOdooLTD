@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_form_discount" model="ir.ui.view">
+        <field name="name">account.payment.form.bank.bill.discount</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook[@name='payment_notebook']" position="inside">
+                <page string="Bank Bill Discounting" name="bank_bill_discounting"
+                      invisible="partner_type != 'customer' or payment_type != 'inbound'">
+                    <group>
+                        <group string="Bill">
+                            <field name="commercial_partner_id" invisible="1"/>
+                            <field name="is_discount_manager" invisible="1"/>
+                            <field name="drawee_bank_account_id" context="{'default_partner_id': commercial_partner_id}"/>
+                            <field name="drawee_bank_id"/>
+                            <field name="drawee_agency"/>
+                            <field name="maturity_date"/>
+                            <field name="bill_number"/>
+                        </group>
+                        <group string="Discount">
+                            <field name="is_discounted" readonly="not is_discount_manager"/>
+                            <field name="discount_status" readonly="not is_discount_manager" widget="badge"
+                                   decoration-warning="discount_status == 'in_progress'"
+                                   decoration-success="discount_status == 'validated'"
+                                   decoration-danger="discount_status == 'rejected'"
+                                   decoration-muted="discount_status == 'cancelled'"/>
+                            <field name="discount_request_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_search_discount" model="ir.ui.view">
+        <field name="name">account.payment.search.bank.bill.discount</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="drawee_bank_id"/>
+                <field name="bill_number"/>
+                <field name="discount_request_id"/>
+                <field name="maturity_date"/>
+            </field>
+            <filter name="date" position="after">
+                <filter string="Maturity Date" name="maturity_date" date="maturity_date"/>
+                <separator/>
+                <filter string="Discount In Progress" name="discount_in_progress" domain="[('discount_status', '=', 'in_progress')]"/>
+                <filter string="Discount Validated" name="discount_validated" domain="[('discount_status', '=', 'validated')]"/>
+                <filter string="Discount Rejected" name="discount_rejected" domain="[('discount_status', '=', 'rejected')]"/>
+                <filter string="Discount Cancelled" name="discount_cancelled" domain="[('discount_status', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Assigned to a Discounting Request" name="discount_assigned" domain="[('discount_request_id', '!=', False)]"/>
+                <filter string="Not Assigned to a Discounting Request" name="discount_unassigned" domain="[('discount_request_id', '=', False)]"/>
+            </filter>
+            <filter name="groupby_date" position="after">
+                <filter string="Maturity Date" name="group_maturity_date" context="{'group_by': 'maturity_date'}"/>
+                <filter string="Drawee Bank" name="group_drawee_bank" context="{'group_by': 'drawee_bank_id'}"/>
+                <filter string="Discount Status" name="group_discount_status" context="{'group_by': 'discount_status'}"/>
+                <filter string="Discounting Request" name="group_discount_request" context="{'group_by': 'discount_request_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_account_payment_discount_list" model="ir.ui.view">
+        <field name="name">account.payment.list.bank.bill.discount</field>
+        <field name="model">account.payment</field>
+        <field name="arch" type="xml">
+            <list create="0" sample="1">
+                <header>
+                    <button name="action_open_discount_request_wizard" type="object"
+                            string="Create Discounting Request"
+                            groups="bank_bill_discounting.group_bank_bill_discount_user"/>
+                </header>
+                <field name="name" string="Payment"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="drawee_bank_id"/>
+                <field name="drawee_agency"/>
+                <field name="maturity_date"/>
+                <field name="bill_number"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="is_discounted"/>
+                <field name="discount_status" widget="badge"
+                       decoration-warning="discount_status == 'in_progress'"
+                       decoration-success="discount_status == 'validated'"
+                       decoration-danger="discount_status == 'rejected'"
+                       decoration-muted="discount_status == 'cancelled'"/>
+                <field name="discount_request_id"/>
+                <field name="state" widget="badge" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bank_bill_discount_payments" model="ir.actions.act_window">
+        <field name="name">Customer Payments</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('partner_type', '=', 'customer'), ('state', 'not in', ('canceled', 'rejected'))]</field>
+        <field name="context">{'default_payment_type': 'inbound', 'default_partner_type': 'customer'}</field>
+        <field name="search_view_id" ref="account.view_account_payment_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_account_payment_discount_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_account_payment_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer payment is available for discounting.</p>
+            <p>Select posted or draft customer receipts, complete the bill number, maturity date and drawee bank, then create a discounting request.</p>
+        </field>
+    </record>
+</odoo>

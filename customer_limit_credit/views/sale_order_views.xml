@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_credit_limit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.customer_limit_credit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[field[@name='partner_credit_warning']]" position="after">
+                <field name="clc_credit_limit_active" invisible="1"/>
+                <field name="clc_limit_exceeded" invisible="1"/>
+                <field name="clc_company_currency_id" invisible="1"/>
+                <div class="alert alert-success mb-0" role="status"
+                     invisible="not clc_credit_limit_active or clc_limit_exceeded">
+                    <span>Credit limit: </span>
+                    <field name="clc_credit_limit" class="fw-bold"/>
+                    <span> — Used: </span>
+                    <field name="clc_open_balance" class="fw-bold"/>
+                    <span> — Available: </span>
+                    <field name="clc_available_credit" class="fw-bold"/>
+                    <span invisible="state not in ('draft', 'sent')"> — Available after this quotation: </span>
+                    <field name="clc_available_after_order" class="fw-bold"
+                           invisible="state not in ('draft', 'sent')"/>
+                </div>
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="not clc_credit_limit_active or not clc_limit_exceeded">
+                    <span>Credit limit exceeded: </span>
+                    <field name="clc_credit_limit" class="fw-bold"/>
+                    <span> — Used: </span>
+                    <field name="clc_open_balance" class="fw-bold"/>
+                    <span> — This quotation: </span>
+                    <field name="clc_order_amount" class="fw-bold"/>
+                    <span> : Exceeds by </span>
+                    <field name="clc_excess_amount" class="fw-bold"/>
+                    <span>. Confirmation will be blocked.</span>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='sale_reporting']/field[@name='source_id']" position="after">
+                <field name="clc_credit_limit" invisible="not clc_credit_limit_active"/>
+                <field name="clc_open_balance" invisible="not clc_credit_limit_active"/>
+                <field name="clc_available_credit"
+                       decoration-danger="clc_available_credit &lt; 0"
+                       invisible="not clc_credit_limit_active"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

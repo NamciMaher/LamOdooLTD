@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bank_bill_discount_request_list" model="ir.ui.view">
+        <field name="name">bank.bill.discount.request.list</field>
+        <field name="model">bank.bill.discount.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="bank_id"/>
+                <field name="account_number"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bank_bill_discount_request_form" model="ir.ui.view">
+        <field name="name">bank.bill.discount.request.form</field>
+        <field name="model">bank.bill.discount.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Validate"
+                            class="oe_highlight" invisible="state != 'draft'"
+                            groups="bank_bill_discounting.group_bank_bill_discount_user"/>
+                    <button name="action_print_remise" type="object" string="Print Remise Effets"
+                            class="oe_highlight" invisible="not id"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state == 'cancelled'"
+                            groups="bank_bill_discounting.group_bank_bill_discount_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="bank_id" readonly="state == 'cancelled'"/>
+                            <field name="bank_account_id" readonly="state == 'cancelled'"/>
+                            <field name="company_partner_id" invisible="1"/>
+                            <field name="is_discount_manager" invisible="1"/>
+                        </group>
+                        <group string="Bank information">
+                            <field name="account_number"/>
+                            <field name="account_holder"/>
+                            <field name="is_discounted" readonly="state == 'cancelled'"/>
+                            <field name="currency_id" groups="base.group_multi_currency" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment Lines" name="lines">
+                            <field name="line_ids" readonly="state == 'cancelled'">
+                                <list editable="bottom" create="parent.state == 'draft'" delete="parent.state == 'draft'">
+                                    <field name="id" column_invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="is_discount_manager" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="payment_id" readonly="parent.state != 'draft' or id"/>
+                                    <field name="partner_id"/>
+                                    <field name="drawee_bank_id"/>
+                                    <field name="drawee_agency" readonly="parent.state != 'draft'"/>
+                                    <field name="maturity_date" readonly="parent.state != 'draft'"/>
+                                    <field name="bill_number" readonly="parent.state != 'draft'"/>
+                                    <field name="amount" readonly="parent.state != 'draft'"/>
+                                    <field name="is_discounted" readonly="parent.state == 'cancelled' or not is_discount_manager"/>
+                                    <field name="discount_status" widget="badge"
+                                           readonly="parent.state == 'cancelled' or not is_discount_manager"
+                                           decoration-warning="discount_status == 'in_progress'"
+                                           decoration-success="discount_status == 'validated'"
+                                           decoration-danger="discount_status == 'rejected'"
+                                           decoration-muted="discount_status == 'cancelled'"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_amount"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bank_bill_discount_request_search" model="ir.ui.view">
+        <field name="name">bank.bill.discount.request.search</field>
+        <field name="model">bank.bill.discount.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="bank_id"/>
+                <field name="account_number"/>
+                <field name="line_ids" string="Customer" filter_domain="[('line_ids.partner_id', 'ilike', self)]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Request Date" name="date" date="date"/>
+                <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                <filter string="Bank" name="group_bank" context="{'group_by': 'bank_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bank_bill_discount_requests" model="ir.actions.act_window">
+        <field name="name">Discounting Requests</field>
+        <field name="res_model">bank.bill.discount.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_bank_bill_discount_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a discounting request from customer payments.</p>
+        </field>
+    </record>
+</odoo>

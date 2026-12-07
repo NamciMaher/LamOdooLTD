@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bank_bill_discount_request_wizard_form" model="ir.ui.view">
+        <field name="name">bank.bill.discount.request.wizard.form</field>
+        <field name="model">bank.bill.discount.request.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="company_partner_id" invisible="1"/>
+                        <field name="currency_id" groups="base.group_multi_currency"/>
+                    </group>
+                    <group string="Bank information">
+                        <field name="bank_account_id"/>
+                        <field name="bank_id"/>
+                    </group>
+                </group>
+                <field name="payment_ids" nolabel="1">
+                    <list editable="bottom" create="0">
+                        <field name="name" string="Payment"/>
+                        <field name="partner_id"/>
+                        <field name="commercial_partner_id" column_invisible="1"/>
+                        <field name="drawee_bank_account_id" context="{'default_partner_id': commercial_partner_id}"/>
+                        <field name="drawee_bank_id"/>
+                        <field name="drawee_agency"/>
+                        <field name="maturity_date"/>
+                        <field name="bill_number"/>
+                        <field name="amount"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="company_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <field name="notes" placeholder="Internal notes..."/>
+                <footer>
+                    <button name="action_create_request" type="object" string="Create Discounting Request" class="oe_highlight"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

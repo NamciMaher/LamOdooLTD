@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_avoir_financiere
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-04 00:00+0000\n"
+"PO-Revision-Date: 2026-11-04 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_avoir_financiere
+#: model:ir.actions.act_window,name:account_avoir_financiere.action_move_out_refund_avf
+#: model:ir.actions.server,name:account_avoir_financiere.action_move_out_refund_avf_server
+#: model:ir.ui.menu,name:account_avoir_financiere.menu_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_move__is_avoir_financiere
+msgid "Avoir Financière"
+msgstr "Avoir Financière"
+
+#. module: account_avoir_financiere
+#: model:ir.module.module,summary:account_avoir_financiere.module_account_avoir_financiere
+msgid "Customer credit notes numbered on the AVF journal"
+msgstr "Avoirs clients numérotés sur le journal AVF"
+
+#. module: account_avoir_financiere
+#: model:ir.module.module,summary:account_avoir_financiere.module_account_avoir_financiere
+msgid "Financial customer credit for a chosen amount, linked to the sale order"
+msgstr "Avoir client d'un montant choisi, lié à la commande"
+
+#. module: account_avoir_financiere
+#: model:ir.actions.act_window,help:account_avoir_financiere.action_move_out_refund_avf
+msgid ""
+"<p class=\"o_view_nocontent_smiling_face\">\n"
+"                Create an avoir financière\n"
+"            </p>\n"
+"            <p>\n"
+"                Credit a chosen amount on the AVF journal. The lines are not copied from the customer invoice.\n"
+"            </p>"
+msgstr ""
+"<p class=\"o_view_nocontent_smiling_face\">\n"
+"                Créer un avoir financière\n"
+"            </p>\n"
+"            <p>\n"
+"                Créditez un montant choisi sur le journal AVF. Les lignes ne sont pas copiées depuis la facture client.\n"
+"            </p>"
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/models/account_journal.py:0
+msgid ""
+"Company %(company)s already has a journal with code AVF (%(journal)s) whose "
+"type is not Sales. Rename that journal before using Avoir Financière."
+msgstr ""
+"La société %(company)s a déjà un journal de code AVF (%(journal)s) dont le "
+"type n'est pas Ventes. Renommez ce journal avant d'utiliser Avoir Financière."
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/models/account_move.py:0
+msgid "The journal of an Avoir Financière cannot be changed."
+msgstr "Le journal d'un avoir financière ne peut pas être modifié."
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/wizard/account_avoir_financiere.py:0
+#: code:addons/account_avoir_financiere/models/account_move.py:0
+#: model:ir.actions.report,name:account_avoir_financiere.action_report_avoir_financier
+msgid "Avoir Financier"
+msgstr "Avoir Financier"
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/models/account_move.py:0
+msgid "The Avoir Financier report is not available. Upgrade the module."
+msgstr "Le rapport Avoir Financier n'est pas disponible. Mettez le module à jour."
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_move__avoir_sale_order_id
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_avoir_financiere__sale_order_id
+msgid "Sale Order"
+msgstr "Commande"
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_avoir_financiere__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_avoir_financiere__label
+msgid "Label"
+msgstr "Libellé"
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_avoir_financiere__date
+msgid "Date"
+msgstr "Date"
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_avoir_financiere__tax_ids
+msgid "Taxes"
+msgstr "Taxes"
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_avoir_financiere__move_id
+#: model:ir.model.fields,field_description:account_avoir_financiere.field_account_move__reversed_entry_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: account_avoir_financiere
+#: model_terms:ir.ui.view,arch_db:account_avoir_financiere.view_account_avoir_financiere_form
+msgid "The invoice lines are not reversed. A new line is added for this amount and you can add more lines before posting."
+msgstr "Les lignes de la facture ne sont pas extournées. Une nouvelle ligne est ajoutée pour ce montant et vous pouvez en ajouter d'autres avant de comptabiliser."
+
+#. module: account_avoir_financiere
+#: model_terms:ir.ui.view,arch_db:account_avoir_financiere.view_account_avoir_financiere_form
+msgid "Create"
+msgstr "Créer"
+
+#. module: account_avoir_financiere
+#: model_terms:ir.ui.view,arch_db:account_avoir_financiere.view_account_avoir_financiere_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/models/account_move.py:0
+#: code:addons/account_avoir_financiere/wizard/account_avoir_financiere.py:0
+msgid "An avoir financière can only be created from a posted customer invoice."
+msgstr "Un avoir financière ne peut être créé qu'à partir d'une facture client comptabilisée."
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/wizard/account_avoir_financiere.py:0
+msgid "The amount must be greater than zero."
+msgstr "Le montant doit être supérieur à zéro."
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/wizard/account_avoir_financiere.py:0
+msgid "Select the sale order this avoir financière belongs to."
+msgstr "Sélectionnez la commande à laquelle cet avoir financière est rattaché."
+
+#. module: account_avoir_financiere
+#: code:addons/account_avoir_financiere/wizard/account_avoir_financiere.py:0
+msgid "Set an income account on the invoice or on the AVF journal before creating the avoir financière."
+msgstr "Définissez un compte de produit sur la facture ou sur le journal AVF avant de créer l'avoir financière."
+
+#. module: account_avoir_financiere
+#: model:ir.model.fields,help:account_avoir_financiere.field_account_avoir_financiere__tax_ids
+msgid "Leave empty to credit exactly the amount entered."
+msgstr "Laissez vide pour créditer exactement le montant saisi."

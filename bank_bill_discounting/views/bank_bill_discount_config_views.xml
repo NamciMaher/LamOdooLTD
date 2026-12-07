@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bank_bill_discount_config_form" model="ir.ui.view">
+        <field name="name">bank.bill.discount.config.form</field>
+        <field name="model">bank.bill.discount.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Company bank account">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_partner_id" invisible="1"/>
+                            <field name="bank_account_id"/>
+                            <field name="bank_id"/>
+                            <field name="account_number"/>
+                            <field name="account_holder"/>
+                        </group>
+                        <group string="Maturity">
+                            <field name="maturity_lead_time"/>
+                            <field name="maturity_activity_user_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        This account is proposed when a discounting request is created.
+                        The remise prints the account number, bank and account holder stored on each request.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bank_bill_discount_config" model="ir.actions.server">
+        <field name="name">Bank Bill Discounting Configuration</field>
+        <field name="model_id" ref="model_bank_bill_discount_config"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_configuration()</field>
+    </record>
+</odoo>

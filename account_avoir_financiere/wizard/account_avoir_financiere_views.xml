@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_avoir_financiere_form" model="ir.ui.view">
+        <field name="name">account.avoir.financiere.form</field>
+        <field name="model">account.avoir.financiere</field>
+        <field name="arch" type="xml">
+            <form string="Avoir Financière">
+                <group>
+                    <field name="move_id"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="available_sale_order_ids" invisible="1"/>
+                    <field name="sale_order_id"
+                           invisible="not available_sale_order_ids"
+                           required="available_sale_order_ids"/>
+                    <field name="amount"/>
+                    <field name="tax_ids" widget="many2many_tags"/>
+                    <field name="label"/>
+                    <field name="date"/>
+                </group>
+                <p class="text-muted">
+                    The invoice lines are not reversed. A new line is added for this amount and you can add more lines before posting.
+                </p>
+                <footer>
+                    <button name="action_create" type="object" string="Create" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_employee_form_form_inherit_hr_cnss_declaration" model="ir.ui.view">
+        <field name="name">hr.employee.form.view.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ssnid']" position="after">
+                <field name="pro_category" />
+                <field name="registration_number"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

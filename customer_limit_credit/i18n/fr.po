@@ -1,0 +1,315 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* customer_limit_credit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-07 15:55+0000\n"
+"PO-Revision-Date: 2026-10-07 15:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid ""
+"<span invisible=\"state not in ('draft', 'sent')\"> — Available after this "
+"quotation: </span>"
+msgstr "<span invisible=\"state not in ('draft', 'sent')\"> — Disponible après ce devis : </span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span> — Available: </span>"
+msgstr "<span> — Disponible : </span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span> : Exceeds by </span>"
+msgstr "<span> : Dépassement de </span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span> — This quotation: </span>"
+msgstr "<span> — Ce devis : </span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span> — Used: </span>"
+msgstr "<span> — Utilisé : </span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span>. Confirmation will be blocked.</span>"
+msgstr "<span>. La confirmation sera bloquée.</span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span>Credit limit exceeded: </span>"
+msgstr "<span>Plafond de crédit dépassé : </span>"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_order_form_inherit_credit_limit
+msgid "<span>Credit limit: </span>"
+msgstr "<span>Plafond de crédit : </span>"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_company__clc_include_uninvoiced_orders
+#: model:ir.model.fields,help:customer_limit_credit.field_res_config_settings__clc_include_uninvoiced_orders
+msgid ""
+"Add the not yet invoiced part of confirmed sales orders to the customer open"
+" balance used for the credit limit."
+msgstr "Ajouter la partie non encore facturée des commandes confirmées au solde ouvert du client utilisé pour le plafond de crédit."
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_available_after_order
+msgid "Available After Order"
+msgstr "Disponible après la commande"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_available_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_available_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_available_credit
+msgid "Available Credit"
+msgstr "Crédit disponible"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_sale_order__clc_available_after_order
+msgid "Available credit once this quotation is confirmed."
+msgstr "Crédit disponible une fois ce devis confirmé."
+
+#. module: customer_limit_credit
+#: model:res.groups,comment:customer_limit_credit.group_credit_limit_manager
+msgid ""
+"Can edit customer credit limits and confirm sales orders exceeding them."
+msgstr "Peut modifier les plafonds de crédit des clients et confirmer les commandes qui les dépassent."
+
+#. module: customer_limit_credit
+#: model:ir.model,name:customer_limit_credit.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_company_currency_id
+msgid "Company Currency"
+msgstr "Devise de la société"
+
+#. module: customer_limit_credit
+#: model:ir.model,name:customer_limit_credit.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: customer_limit_credit
+#. odoo-python
+#: code:addons/customer_limit_credit/models/sale_order.py:0
+msgid ""
+"Confirmed above credit limit by %(user)s (limit %(limit)s, open balance "
+"%(open)s, order %(amount)s)."
+msgstr "Confirmé au-delà du plafond de crédit par %(user)s (plafond %(limit)s, solde ouvert %(open)s, commande %(amount)s)."
+
+#. module: customer_limit_credit
+#: model:ir.model,name:customer_limit_credit.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_credit_limit
+#: model:res.groups.privilege,name:customer_limit_credit.res_groups_privilege_credit_limit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_partner_form_inherit_credit_limit
+msgid "Credit Limit"
+msgstr "Plafond de crédit"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_commercial_credit_limit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_commercial_credit_limit
+msgid "Credit Limit (Company)"
+msgstr "Plafond de crédit (société)"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_credit_limit_active
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_credit_limit_active
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_credit_limit_active
+msgid "Credit Limit Control"
+msgstr "Contrôle du plafond de crédit"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_commercial_limit_active
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_commercial_limit_active
+msgid "Credit Limit Control (Company)"
+msgstr "Contrôle du plafond de crédit (société)"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_currency_id
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_currency_id
+msgid "Credit Limit Currency"
+msgstr "Devise du plafond de crédit"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_limit_exceeded
+msgid "Credit Limit Exceeded"
+msgstr "Plafond de crédit dépassé"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_excess_amount
+msgid "Credit Limit Excess"
+msgstr "Dépassement du plafond de crédit"
+
+#. module: customer_limit_credit
+#: model:res.groups,name:customer_limit_credit.group_credit_limit_manager
+msgid "Credit Limit Manager"
+msgstr "Gestionnaire des plafonds de crédit"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.res_config_settings_view_form_inherit_credit_limit
+msgid "Credit Limit: Uninvoiced Orders"
+msgstr "Plafond de crédit : commandes non facturées"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_open_balance
+msgid "Credit Used"
+msgstr "Crédit utilisé"
+
+#. module: customer_limit_credit
+#. odoo-python
+#: code:addons/customer_limit_credit/models/sale_order.py:0
+msgid ""
+"Credit limit exceeded for customer %(partner)s.\n"
+"Limit: %(limit)s — Open balance: %(open)s — This order: %(amount)s — Over by: %(excess)s.\n"
+"Ask a Credit Limit Manager to confirm or to update the limit."
+msgstr ""
+"Plafond de crédit dépassé pour le client %(partner)s.\n"
+"Plafond : %(limit)s — Solde ouvert : %(open)s — Cette commande : %(amount)s — Dépassement : %(excess)s.\n"
+"Demandez à un gestionnaire des plafonds de crédit de confirmer la commande ou de modifier le plafond."
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_partner__clc_available_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_users__clc_available_credit
+msgid "Credit limit minus open balance (negative when the limit is exceeded)."
+msgstr "Plafond de crédit moins le solde ouvert (négatif en cas de dépassement)."
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_sale_order__clc_available_credit
+msgid "Credit limit minus open balance, before this order."
+msgstr "Plafond de crédit moins le solde ouvert, avant cette commande."
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_credit_limit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_credit_limit
+msgid "Customer Credit Limit"
+msgstr "Plafond de crédit client"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_company__display_name
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__display_name
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_partner__clc_commercial_limit_active
+#: model:ir.model.fields,help:customer_limit_credit.field_res_partner__clc_credit_limit_active
+#: model:ir.model.fields,help:customer_limit_credit.field_res_users__clc_commercial_limit_active
+#: model:ir.model.fields,help:customer_limit_credit.field_res_users__clc_credit_limit_active
+msgid ""
+"Enable the credit limit control for this customer: quotations exceeding the "
+"limit cannot be confirmed."
+msgstr "Activer le contrôle du plafond de crédit pour ce client : les devis qui dépassent le plafond ne peuvent pas être confirmés."
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_company__id
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_config_settings__id
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__id
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_company__clc_include_uninvoiced_orders
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_config_settings__clc_include_uninvoiced_orders
+msgid "Include Uninvoiced Orders in Credit Balance"
+msgstr "Inclure les commandes non facturées dans le solde de crédit"
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.res_config_settings_view_form_inherit_credit_limit
+msgid ""
+"Include the not yet invoiced part of confirmed sales orders in the customer "
+"credit balance"
+msgstr "Inclure la partie non encore facturée des commandes confirmées dans le solde de crédit du client"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_partner__clc_commercial_credit_limit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_partner__clc_credit_limit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_users__clc_commercial_credit_limit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_users__clc_credit_limit
+msgid "Maximum open balance allowed for this customer, in company currency."
+msgstr "Solde ouvert maximum autorisé pour ce client, dans la devise de la société."
+
+#. module: customer_limit_credit
+#. odoo-python
+#: code:addons/customer_limit_credit/models/res_partner.py:0
+msgid "Only Credit Limit Managers can modify customer credit limits."
+msgstr "Seuls les gestionnaires des plafonds de crédit peuvent modifier les plafonds de crédit des clients."
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_open_balance
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_open_balance
+msgid "Open Balance"
+msgstr "Solde ouvert"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_sale_order__clc_order_amount
+msgid "Order Amount (Company Currency)"
+msgstr "Montant de la commande (devise de la société)"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_partner__clc_over_limit
+#: model:ir.model.fields,field_description:customer_limit_credit.field_res_users__clc_over_limit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_res_partner_filter_inherit_credit_limit
+msgid "Over Credit Limit"
+msgstr "Plafond de crédit dépassé"
+
+#. module: customer_limit_credit
+#: model:ir.model,name:customer_limit_credit.model_sale_order
+msgid "Sales Order"
+msgstr "Commande"
+
+#. module: customer_limit_credit
+#: model:ir.model.fields,help:customer_limit_credit.field_res_partner__clc_open_balance
+#: model:ir.model.fields,help:customer_limit_credit.field_res_users__clc_open_balance
+msgid ""
+"Sum of the amounts of posted customer invoices and credit notes of the "
+"commercial partner that are not paid yet, in company currency. Payments not "
+"yet matched with a bank statement (In Payment) are still counted. An amount "
+"settled by a payment linked to a bank bill discounting request stays in the "
+"balance until that payment's discount status is Validated."
+msgstr ""
+"Somme des montants des factures et avoirs clients comptabilisés du "
+"partenaire commercial qui ne sont pas encore payés, dans la devise de la "
+"société. Les paiements non encore rapprochés avec un relevé bancaire (En "
+"paiement) sont toujours comptés. Un montant réglé par un paiement lié à une "
+"remise à l'escompte reste dans le solde tant que le statut d'escompte de ce "
+"paiement n'est pas Validé."
+
+#. module: customer_limit_credit
+#: model_terms:ir.ui.view,arch_db:customer_limit_credit.view_partner_form_inherit_credit_limit
+msgid "The credit limit is managed on the parent company."
+msgstr "Le plafond de crédit est géré sur la société mère."
+
+#. module: customer_limit_credit
+#. odoo-python
+#: code:addons/customer_limit_credit/models/res_partner.py:0
+msgid "The credit limit must be positive or zero."
+msgstr "Le plafond de crédit doit être positif ou nul."
+
+#. module: customer_limit_credit
+#. odoo-python
+#: code:addons/customer_limit_credit/models/res_partner.py:0
+msgid ""
+"The credit limit of %(contact)s must be set on its company %(company)s."
+msgstr "Le plafond de crédit de %(contact)s doit être défini sur sa société %(company)s."

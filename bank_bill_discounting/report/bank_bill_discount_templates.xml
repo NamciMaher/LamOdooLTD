@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_remise_effets">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="bank_bill_discounting.report_remise_effets_document" t-lang="o.env.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_remise_effets_document">
+        <t t-call="web.internal_layout">
+            <div class="page bbd-page">
+                <style>
+                    .bbd-page { font-size: 11px; color: #1f2933; }
+                    .bbd-title { text-align: center; letter-spacing: 2px; font-size: 22px; font-weight: 700; margin: 0 0 8px; }
+                    .bbd-escompte { text-align: center; font-size: 14px; margin-bottom: 16px; }
+                    .bbd-check { font-size: 16px; margin-right: 6px; }
+                    .bbd-bank { width: 100%; margin-bottom: 14px; }
+                    .bbd-bank td { padding: 3px 6px; vertical-align: top; }
+                    .bbd-bank .label { width: 28%; font-weight: 700; }
+                    .bbd-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                    .bbd-table thead { display: table-header-group; }
+                    .bbd-table th, .bbd-table td { border: 1px solid #1f2933; padding: 4px 5px; vertical-align: top; word-wrap: break-word; overflow-wrap: anywhere; }
+                    .bbd-table th { background: #f3f4f6; font-size: 10px; text-align: center; }
+                    .bbd-num { width: 14%; }
+                    .bbd-name { width: 18%; }
+                    .bbd-bank-col { width: 16%; }
+                    .bbd-agency { width: 14%; }
+                    .bbd-date { width: 12%; }
+                    .bbd-bill { width: 12%; }
+                    .bbd-amount { width: 14%; text-align: right; white-space: nowrap; }
+                    .bbd-payname { display: block; margin-top: 2px; }
+                    .bbd-total td { font-weight: 700; page-break-before: avoid; }
+                    .bbd-total .label { text-align: right; letter-spacing: 1px; }
+                    .bbd-signatures { width: 100%; margin-top: 28px; page-break-inside: avoid; }
+                    .bbd-signatures td { width: 50%; vertical-align: top; padding: 0 12px; }
+                    .bbd-sign-box { border: 1px solid #1f2933; min-height: 130px; padding: 8px; }
+                    .bbd-sign-title { font-weight: 700; margin-bottom: 8px; }
+                </style>
+
+                <h2 class="bbd-title">Remise Effets</h2>
+                <div class="bbd-escompte">
+                    <span class="bbd-check" t-if="o.is_discounted">☑</span>
+                    <span class="bbd-check" t-else="">☐</span>
+                    <span>A l'escompte</span>
+                </div>
+
+                <table class="bbd-bank">
+                    <tr>
+                        <td class="label">N° Compte</td>
+                        <td t-out="o.account_number"/>
+                    </tr>
+                    <tr>
+                        <td class="label">Banque</td>
+                        <td t-out="o.bank_id.name"/>
+                    </tr>
+                    <tr>
+                        <td class="label">Titulaire de compte</td>
+                        <td t-out="o.account_holder"/>
+                    </tr>
+                </table>
+
+                <table class="bbd-table">
+                    <thead>
+                        <tr>
+                            <th class="bbd-num">N°</th>
+                            <th class="bbd-name">Nom de tiré</th>
+                            <th class="bbd-bank-col">Banque de tiré</th>
+                            <th class="bbd-agency">Agence de tiré</th>
+                            <th class="bbd-date">Date d'échéance</th>
+                            <th class="bbd-bill">Traite N°</th>
+                            <th class="bbd-amount">Montant</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="line">
+                            <td class="bbd-num">
+                                <span t-out="line_index + 1"/>
+                                <span class="bbd-payname" t-out="line.payment_id.name or line.payment_id.display_name"/>
+                            </td>
+                            <td t-out="line.partner_id.name"/>
+                            <td t-out="line.drawee_bank_id.name"/>
+                            <td t-out="line.drawee_agency"/>
+                            <td><span t-field="line.maturity_date"/></td>
+                            <td t-out="line.bill_number"/>
+                            <td class="bbd-amount">
+                                <span t-field="line.amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                            </td>
+                        </tr>
+                        <tr class="bbd-total">
+                            <td colspan="6" class="label">TOTAL</td>
+                            <td class="bbd-amount">
+                                <span t-field="o.total_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="bbd-signatures">
+                    <tr>
+                        <td>
+                            <div class="bbd-sign-box">
+                                <div class="bbd-sign-title">Cachet &amp; Signature — Société <t t-out="o.company_id.name"/></div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bbd-sign-box">
+                                <div class="bbd-sign-title">Cachet &amp; Signature — Banque</div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

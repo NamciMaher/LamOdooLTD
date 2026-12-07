@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+	<record id="mode_portrait" model="report.paperformat">
+	 <field name="name">format A4 paysage</field>
+	<field name="default" eval="True"/>
+	<field name="format">A4</field>
+	<field name="orientation">Portrait</field>
+    <field name="margin_top">0</field>
+    <field name="margin_bottom">1</field>
+    <field name="margin_left">2</field>
+    <field name="margin_right">1</field>
+    <field name="header_spacing">0</field>	
+	<field name="header_line" eval="False"/>
+
+
+  
+		</record>
+
+
+	
+	
+        <record id="action_report_cnas" model="ir.actions.report">
+            <field name="name">État Récapitulatif des Salaires Déclarés (I3)</field>
+            <field name="model">hr.jc_cnss</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">cnss_declaration.report_cnss</field>
+            <field name="report_file">cnss_declaration.report_cnss</field>
+			  <field name="paperformat_id" ref="cnss_declaration.mode_portrait" />
+        </record>	
+	
+	
+	
+	
+	<template id="report_cnss">
+	    	    <t t-call="web.html_container">
+				<t t-foreach="docs" t-as="o">
+	    	       <t t-call="web.basic_layout">
+				   
+<div class="page" t-attf-style="background-image:url('/cnss_declaration/static/img/declaration.jpg'); background-size:270mm 380mm; width:270mm; height:380mm;"> 		
+		
+	
+ <style>
+
+.main-data {
+width: 100%;
+position: absolute;
+top: 100px;
+}
+
+
+.raisonsociale{
+position: absolute;
+left: 590px;
+font-size: 120%;
+top: 300px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+.street{
+position: absolute;
+left: 590px;
+font-size: 120%;
+top: 330px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+
+.city{
+position: absolute;
+left: 590px;
+font-size: 120%;
+top: 360px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+
+.trim{
+position: absolute;
+left:150px;
+font-size: 120%;
+top: 380px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+.year{
+position: absolute;
+left:204px;
+font-size: 120%;
+top: 380px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+
+.matcnss{
+position: absolute;
+left:300px;
+font-size: 100%;
+top: 380px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+
+.taux{
+position: absolute;
+left: 675px;
+font-size: 100%;
+top: 500px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+.tauxacc{
+position: absolute;
+left: 675px;
+font-size: 100%;
+top: 548px;
+ font-family: Arial, Helvetica, sans-serif;
+ text-align: right;
+}
+
+.brut{
+position: absolute;
+left:190px;
+font-size: 120%;
+top: 510px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+
+.cnss{
+position: absolute;
+left:750px;
+font-size: 120%;
+top: 500px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+
+.acc{
+position: absolute;
+left:750px;
+font-size: 120%;
+top: 548px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+.total1{
+position: absolute;
+left:750px;
+font-size: 120%;
+top: 590px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+.jours{
+position: absolute;
+left:437px;
+font-size: 120%;
+top: 640px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+
+
+.majoration{
+position: absolute;
+left:752px;
+font-size: 120%;
+top: 640px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+.total{
+position: absolute;
+left:750px;
+font-size: 120%;
+top: 685px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+.lettre {
+  position: absolute;
+  left: 250px;
+  top: 810px;
+  font-size: 120%;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: right;
+  max-width: 500px; 
+  white-space: normal; 
+  word-wrap: break-word; 
+}
+
+
+.city2{
+position: absolute;
+left:250px;
+font-size: 120%;
+top: 905px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+.date{
+position: absolute;
+left:455px;
+font-size: 120%;
+top: 905px;
+font-family: Arial, Helvetica, sans-serif;
+text-align: right;
+}
+
+</style>
+
+
+ <div class="main-data">
+<t t-set="majoration" t-value=""/>
+<t t-set="jour_retard" t-value=""/>
+
+<t t-set="brut_total" t-value="o.total_sum"/>
+
+<t t-set="total_taux_sans_acc" t-value="26.75 * brut_total / 100"/>
+<t t-set="total_cot4_pat" t-value="1.3 * brut_total / 100"/>
+<t t-set="total_cnas" t-value="total_taux_sans_acc + total_cot4_pat"/>
+
+<t t-set="net_total" t-value="o.total_sum + total_cnas"/>
+
+<p  class="year"> <span t-out="o.year"/></p>
+<p  class="trim"> <span t-out="o.quarter"/></p>
+<p  class="matcnss"> <span t-out="o.company_id.org_ss"/></p>
+<p  class="raisonsociale"> <span t-out="o.company_id.name"/></p>
+<p  class="street"> <span t-out="o.company_id.street"/><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><span t-out="o.company_id.street2"/></p>
+<p  class="city"> <span t-out="o.company_id.city"/></p>
+
+<p  class="brut"> <span t-out="'{:,.3f}'.format(brut_total).replace(',', ' ').replace('.', ',')"/></p> 
+<p  class="taux"> <span t-out="'{:,.2f}'.format(26.75)"/>%</p> 
+<p  class="tauxacc"> <span  t-out="'{:,.2f}'.format(1.3)"/>%</p> 
+<p  class="cnss"><span t-out="'{:,.3f}'.format(total_taux_sans_acc).replace(',', ' ').replace('.', ',')"/></p>
+<p  class="acc"><span t-out="'{:,.3f}'.format(total_cot4_pat).replace(',', ' ').replace('.', ',')"/></p> 
+<p  class="total1"><span  t-out="'{:,.3f}'.format(total_cnas).replace(',', ' ').replace('.', ',')"/></p> 
+ <p  class="jours"><span  t-out="(jour_retard)"/></p> 
+ <p  class="majoration"><span  t-out="(majoration)"/></p> 
+
+<p  class="total"><span t-out="'{:,.3f}'.format(total_cnas).replace(',', ' ').replace('.', ',')"/></p> 
+<p  class="lettre"><span  t-out="o._get_amount_in_word(total_cnas)"/></p>
+<p  class="city2"> <span t-out="o.company_id.city"/></p>
+<p  class="date"> <span t-out="o.date_document" t-options='{"widget": "date"}'/></p>
+
+
+</div>	
+</div>	
+
+
+
+ 
+</t>
+</t>
+</t>
+	   
+	</template>
+</odoo>

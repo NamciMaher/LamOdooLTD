@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bank_bill_discount_root"
+              name="Bank Bill Discounting"
+              parent="account.menu_finance_receivables"
+              sequence="16"
+              groups="bank_bill_discounting.group_bank_bill_discount_readonly"/>
+    <menuitem id="menu_bank_bill_discount_payments"
+              name="Customer Payments"
+              parent="menu_bank_bill_discount_root"
+              action="action_bank_bill_discount_payments"
+              sequence="10"/>
+    <menuitem id="menu_bank_bill_discount_requests"
+              name="Discounting Requests"
+              parent="menu_bank_bill_discount_root"
+              action="action_bank_bill_discount_requests"
+              sequence="20"/>
+    <menuitem id="menu_bank_bill_discount_config"
+              name="Configuration"
+              parent="menu_bank_bill_discount_root"
+              action="action_bank_bill_discount_config"
+              sequence="30"
+              groups="bank_bill_discounting.group_bank_bill_discount_manager"/>
+</odoo>

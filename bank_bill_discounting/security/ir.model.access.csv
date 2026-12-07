@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bbd_request_readonly,bank.bill.discount.request.readonly,model_bank_bill_discount_request,group_bank_bill_discount_readonly,1,0,0,0
+access_bbd_request_user,bank.bill.discount.request.user,model_bank_bill_discount_request,group_bank_bill_discount_user,1,1,1,0
+access_bbd_request_manager,bank.bill.discount.request.manager,model_bank_bill_discount_request,group_bank_bill_discount_manager,1,1,1,1
+access_bbd_line_readonly,bank.bill.discount.line.readonly,model_bank_bill_discount_line,group_bank_bill_discount_readonly,1,0,0,0
+access_bbd_line_user,bank.bill.discount.line.user,model_bank_bill_discount_line,group_bank_bill_discount_user,1,1,1,1
+access_bbd_line_manager,bank.bill.discount.line.manager,model_bank_bill_discount_line,group_bank_bill_discount_manager,1,1,1,1
+access_bbd_wizard_user,bank.bill.discount.request.wizard.user,model_bank_bill_discount_request_wizard,group_bank_bill_discount_user,1,1,1,1
+access_bbd_wizard_manager,bank.bill.discount.request.wizard.manager,model_bank_bill_discount_request_wizard,group_bank_bill_discount_manager,1,1,1,1
+access_bbd_config_readonly,bank.bill.discount.config.readonly,model_bank_bill_discount_config,group_bank_bill_discount_readonly,1,0,0,0
+access_bbd_config_user,bank.bill.discount.config.user,model_bank_bill_discount_config,group_bank_bill_discount_user,1,0,0,0
+access_bbd_config_manager,bank.bill.discount.config.manager,model_bank_bill_discount_config,group_bank_bill_discount_manager,1,1,1,1
